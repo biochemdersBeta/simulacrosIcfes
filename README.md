@@ -10,6 +10,16 @@ Open the app and click **"Probar la demo sin registrarse"** (*Try the demo witho
 
 > The demo is a shortened sample. The full version adds more practice exams per grade (6th to 11th), XP and levels, achievements, rankings, avatars, AI reinforcement material and the teacher dashboard.
 
+## Screenshots
+
+| Home (signed in) | Avatar and unlockable items |
+|---|---|
+| ![Student home screen with XP, level and practice modes](https://jfnqxtidsepdwtlerblo.supabase.co/storage/v1/object/public/imagenes/readme/01-inicio.png) | ![Avatar customization with unlockable items](https://jfnqxtidsepdwtlerblo.supabase.co/storage/v1/object/public/imagenes/readme/03-avatar.png) |
+
+| Demo: start without an account | Demo: a question with its reading passage | Demo: instant results |
+|---|---|---|
+| ![Demo start screen](https://jfnqxtidsepdwtlerblo.supabase.co/storage/v1/object/public/imagenes/readme/06-demo-aviso.png) | ![A Grade 6 question with a water-cycle diagram and data table](https://jfnqxtidsepdwtlerblo.supabase.co/storage/v1/object/public/imagenes/readme/07-demo-pregunta.png) | ![Results with score, time and per-question feedback](https://jfnqxtidsepdwtlerblo.supabase.co/storage/v1/object/public/imagenes/readme/08-demo-resultados.png) |
+
 ## Features
 
 - **Practice exams** by grade, in full or random mode, with images and reading passages.
