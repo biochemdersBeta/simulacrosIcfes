@@ -804,6 +804,11 @@ body.modo-invitado #btn-salir-sim { display: none !important; }
 .inv-rev-item.ok { border-left-color: var(--green); }
 .inv-rev-item.ko { border-left-color: var(--red); }
 .inv-rev-item small { color: var(--muted); display: block; margin-top: 2px; }
+.btn-demo { width:100%; margin-top:12px; padding:14px 18px; border-radius:12px; border:1.5px solid var(--accent); background:transparent; color:var(--accent); font:600 15px 'Inter',sans-serif; cursor:pointer; min-height:48px; }
+.btn-demo:hover { background:rgba(255,255,255,0.05); }
+.demo-nota { font-size:12px; color:var(--muted); margin-top:8px; }
+.demo-aviso { text-align:left; background:var(--surface2); border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:10px; padding:12px 14px; font-size:13px; line-height:1.55; color:var(--muted); margin:0 0 18px; }
+.demo-aviso b { color:var(--text, inherit); }
 .inv-estado { font-size: 12px; margin-top: 10px; color: var(--muted); }
 
 .cmp-body { max-width: 1000px; margin: 0 auto; padding: 24px 20px 60px; width: 100%; }
@@ -917,6 +922,8 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
       <svg viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
       Continuar con Google
     </button>
+    <button class="btn-demo" id="btn-demo" style="display:none" onclick="location.href='?s='+encodeURIComponent(DEMO_TOKEN)">▶ Probar la demo sin registrarse</button>
+    <div class="demo-nota" id="demo-nota" style="display:none">Simulacro corto de muestra · no necesitas cuenta</div>
   </div>
 </div>
 
@@ -1319,7 +1326,12 @@ let _esAdmin = false;
 function esAdmin(){ return _esAdmin; }
 
 // Link compartido: https://tusitio/?s=TOKEN  → modo invitado, sin login
+// MODO DEMO: token de un link creado desde 📤 Compartir (10 preguntas de grado 6°).
+// Pega aquí el token del link (lo que va después de ?s=). Vacío = botón demo oculto.
+const DEMO_TOKEN = 'demo6mozilla';
 const SHARE_TOKEN = new URLSearchParams(window.location.search).get('s');
+const ES_DEMO = !!DEMO_TOKEN && SHARE_TOKEN === DEMO_TOKEN;
+document.addEventListener('DOMContentLoaded', () => { if(DEMO_TOKEN){ const b=document.getElementById('btn-demo'), n=document.getElementById('demo-nota'); if(b) b.style.display=''; if(n) n.style.display=''; } });
 let modoInvitado = false;
 const COLEGIO_TOKEN = new URLSearchParams(window.location.search).get('c');
 if(COLEGIO_TOKEN){ try{ localStorage.setItem('colegio_token', COLEGIO_TOKEN); }catch(e){} const ls=document.querySelector('#screen-login .login-sub'); if(ls) ls.textContent='Te invitaron a un grupo. Inicia sesión con Google para unirte y empezar.'; }
@@ -4782,6 +4794,7 @@ async function iniciarInvitado(){
       <div style="font-size:46px;margin-bottom:14px">📝</div>
       <h1>${escapeHtml(data.titulo)}</h1>
       <div class="inv-sub">${data.preguntas.length} pregunta${data.preguntas.length!==1?'s':''} · No necesitas registrarte, solo escribe tu nombre.</div>
+      ${ES_DEMO ? `<div class="demo-aviso"><b>Versión de demostración.</b> Incluye ${data.preguntas.length} preguntas de muestra de grado 6°. La versión completa suma más simulacros por grado, puntos (XP), niveles, logros, ranking, avatares, refuerzos con IA y un panel para el docente.</div>` : ''}
       <div class="error-msg" id="inv-error"></div>
       <div class="campo-label" style="text-align:left">Tu nombre</div>
       <input type="text" class="inp" id="inv-nombre" maxlength="60" placeholder="Nombre y apellido" value="${escapeHtml(nomPrev)}" onkeydown="if(event.key==='Enter')invEmpezar()">
